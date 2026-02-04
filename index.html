@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>hellooo</title>
+
+<meta property="og:title" content="pleez tap this (u can zoom also)">
+<meta property="og:description" content="Click">
+<meta property="og:image" content="https://i.ibb.co/vns0dMc/sticker.png">
+
+<style>
+body{
+  margin:0; padding:0;
+  font-family: Arial, sans-serif;
+  height:100vh; overflow:hidden;
+  background-color: #000;
+}
+
+.page {
+  display:none; height:100vh; width: 100vw;
+  text-align:center;
+  background-size: cover; 
+  background-position: center;
+  background-repeat: no-repeat; 
+  position: relative;
+}
+
+/* Page 1 & 2 BG (GitHub पर bg1.jpg नाम से डालना) */
+#page1, #page2 {
+  background-image: url('bg1.jpg');
+}
+
+/* Page 3 BG (GitHub पर bg3.jpg नाम से डालना) */
+#page3 {
+  background-image: url('bg3.jpg');
+}
+
+.active{ display:block; }
+
+.center{
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%); width: 100%;
+}
+
+.zoom-in{ animation: zoomIn 2s forwards; }
+
+@keyframes zoomIn{
+  from{ transform:translate(-50%,-50%) scale(0.5); opacity:0; }
+  to{ transform:translate(-50%,-50%) scale(1); opacity:1; }
+}
+
+button{
+  padding:12px 30px; border:none; border-radius:25px;
+  background:#ff4f8b; color:white; font-size:16px;
+  cursor:pointer; margin-top:20px;
+  box-shadow: 0 4px 15px rgba(255, 79, 139, 0.4);
+}
+
+.text{ 
+  margin-top:20px; font-size:20px; font-weight: bold; 
+  color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.7); 
+}
+
+/* Collage Image styling */
+.collage-img {
+  display:block; margin:0 auto;
+  width: 55%; 
+  max-width: 200px; 
+  border-radius: 12px; 
+  box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+  animation: zoomIn 1.5s ease;
+  border: 3px solid white;
+}
+
+.wish-text {
+  margin-top: 15px; font-size: 16px; 
+  color: white; 
+  line-height: 1.4;
+  text-shadow: 2px 2px 8px rgba(0,0,0,1);
+  padding: 0 15px;
+  font-weight: 500;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="bday.mp3" type="audio/mpeg">
+</audio>
+
+<div class="page active" id="page1">
+  <div class="center zoom-in">
+    <img src="https://i.ibb.co/vns0dMc/sticker.png" width="180"><br>
+    <div class="text">Please tap this!</div>
+    <button onclick="startSurprise()">Next</button>
+  </div>
+</div>
+
+<div class="page" id="page2">
+  <div class="center zoom-in">
+    <img id="cake" src="https://i.ibb.co/39cZdCSP/cake.png" width="220"><br>
+    <div class="text">Blow the candles ⭐</div>
+    <button onclick="blow()">Blow</button>
+  </div>
+</div>
+
+<div class="page" id="page3">
+  <div class="center">
+    <img src="https://i.ibb.co/4n2LL9VW/IMG-20260131-144637.jpg" class="collage-img" />
+    <p class="wish-text">
+      Wish uhh a very very happiiiiiiest b'dayy 💌<br>
+      May God always bless uh <br>
+      Stay mastikhor as uh are there's no need to change 🧿<br>
+      Baki to sb ok h jiii🤧👍🏻<br>
+    </p>
+  </div>
+</div>
+
+<script>
+const music = document.getElementById("bgMusic");
+
+function startSurprise() {
+  music.play().catch(e => console.log("Music play blocked"));
+  nextPage(2);
+}
+
+function nextPage(n){
+  document.querySelector('.active').classList.remove('active');
+  document.getElementById('page'+n).classList.add('active');
+}
+
+function blow(){
+  music.play();
+  document.getElementById('cake').style.transition = "opacity 1s";
+  document.getElementById('cake').style.opacity="0.2"; 
+  setTimeout(() => { nextPage(3); }, 1000);
+}
+</script>
+
+</body>
+</html>
